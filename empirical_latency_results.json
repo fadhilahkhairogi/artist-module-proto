@@ -1,0 +1,32 @@
+{
+    "task_id": 1824,
+    "query": "List the id of the player who won the Orange Cap for 2 consecutive seasons.",
+    "database_id": "soccer_2016",
+    "low_latency_execution": {
+        "path_config": {
+            "keyword_extraction": "keyword_extraction_small",
+            "column_filter": "column_filter_small",
+            "table_selection": "table_selection_small",
+            "column_selection": "column_selection_small",
+            "candidate_gen": "candidate_gen_small"
+        },
+        "empirical_latency_seconds": 24.941,
+        "modules_executed": 7,
+        "final_generated_sql": null
+    },
+    "high_latency_execution": {
+        "path_config": {
+            "keyword_extraction": "keyword_extraction_large",
+            "information_retrieval": "entity_retrieval_small",
+            "context_retrieval": "context_retrieval_k10",
+            "column_filter": "column_filter_large",
+            "table_selection": "table_selection_large",
+            "column_selection": "column_selection_large",
+            "candidate_gen": "candidate_gen_large_dc",
+            "revision": "revision_large"
+        },
+        "empirical_latency_seconds": 113.946,
+        "modules_executed": 10,
+        "final_generated_sql": "SELECT DISTINCT T1.Orange_Cap FROM Season AS T1 INNER JOIN Season AS T2 ON T1.Orange_Cap = T2.Orange_Cap AND T2.Season_Year = T1.Season_Year + 1"
+    }
+}
